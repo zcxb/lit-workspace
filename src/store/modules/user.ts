@@ -64,6 +64,7 @@ export const useUserStore = defineStore({
     // 登录
     async login(params: any) {
       const response = await login(params);
+      console.log('login response:', response);
       const { data, code } = response;
       if (code === ResultEnum.SUCCESS) {
         const ex = 7 * 24 * 60 * 60;
@@ -78,17 +79,19 @@ export const useUserStore = defineStore({
 
     // 获取用户信息
     async getInfo() {
-      const data = await getUserInfoApi();
-      const { data: result } = data;
-      if (result.permissions && result.permissions.length) {
-        const permissionsList = result.permissions;
+      const response = await getUserInfoApi();
+      console.log('getUserInfoApi response:', response);
+      const { data, code } = response;
+      console.log('getInfo data:', data);
+      if (data.permissions && data.permissions.length) {
+        const permissionsList = data.permissions;
         this.setPermissions(permissionsList);
-        this.setUserInfo(result);
+        this.setUserInfo(data);
       } else {
         throw new Error('getInfo: permissionsList must be a non-null array !');
       }
-      this.setAvatar(result.avatar);
-      return result;
+      this.setAvatar(data.avatar);
+      return data;
     },
 
     // 登出

@@ -143,7 +143,7 @@
   interface FormState {
     username: string;
     password: string;
-    test_login_user: string;
+    // test_login_user: string;
   }
 
   const formRef = ref();
@@ -179,7 +179,7 @@
         const params: FormState = {
           username,
           password,
-          test_login_user: 'test',
+          // test_login_user: 'test',
         };
 
         try {

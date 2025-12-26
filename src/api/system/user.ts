@@ -4,11 +4,20 @@ import { Alova } from '@/utils/http/alova/index';
  * @description: 获取用户信息
  */
 export function getUserInfo() {
-  return Alova.Get<InResult>('/admin_info', {
-    meta: {
-      isReturnNativeResponse: true,
-    },
-  });
+  return Alova.Post<InResult>(
+    '/user/profile',
+    {},
+    {
+      meta: {
+        isReturnNativeResponse: true,
+      },
+    }
+  );
+  // return Alova.Post<InResult>('/user/profile', {
+  //   meta: {
+  //     isReturnNativeResponse: true,
+  //   },
+  // });
 }
 
 /**
